@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edukasi Kelistrikan Motor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="logo">MOTO<span>ELECTRO</span></div>
+        <ul>
+            <li><a href="#home">Beranda</a></li>
+            <li><a href="#materi">Materi Video</a></li>
+            <li><a href="#tabel">Data Komponen</a></li>
+            <li><a href="#quiz">Latihan Soal</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="slider">
+            <div class="slide active">
+                <img src="https://images.unsplash.com/photo-1558981403-c5f91cbba527?auto=format&fit=crop&w=1350&q=80" alt="Motor 1">
+                <div class="hero-text">
+                    <h1>Sistem Kelistrikan Motor</h1>
+                    <p>Pelajari fondasi utama Electrical Engine & Body untuk performa kendaraan maksimal.</p>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=1350&q=80" alt="Motor 2">
+                <div class="hero-text">
+                    <h1>Mekanisme Pengapian</h1>
+                    <p>Memahami cara kerja Spul, CDI, hingga Busi dalam menciptakan percikan api.</p>
+                </div>
+            </div>
+            <button class="prev" onclick="moveSlide(-1)">&#10094;</button>
+            <button class="next" onclick="moveSlide(1)">&#10095;</button>
+        </div>
+    </section>
+
+    <div id="popup-overlay" class="overlay">
+        <div class="popup">
+            <div class="popup-left">
+                <img src="https://images.unsplash.com/photo-1591438200355-625bc30c3fd9?auto=format&fit=crop&w=500&q=80" alt="Service">
+                <div class="text-overlay">
+                    <h2>MOTO.</h2>
+                    <p>Stay in the know.</p>
+                </div>
+            </div>
+            <div class="popup-right">
+                <h3>Belajar Kelistrikan</h3>
+                <p>Dapatkan update materi terbaru dan tips perawatan motor langsung di email Anda.</p>
+                <input type="email" placeholder="Email Anda">
+                <input type="text" placeholder="Minat (Engine/Body)">
+                <button class="btn-subscribe">Mulai Belajar</button>
+                <button class="btn-close" onclick="closePopup()">Nanti Saja</button>
+            </div>
+        </div>
+    </div>
+
+    <section id="materi" class="container">
+        <h2 class="section-title">Video Pembelajaran Utama</h2>
+        <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/60mJy2wE74E" frameborder="0" allowfullscreen></iframe>
+        </div>
+    </section>
+
+    <section id="tabel" class="container">
+        <h2 class="section-title">Data Komponen Kelistrikan</h2>
+        <div class="filter-box">
+            <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="Cari nama komponen...">
+            <select id="filterSelect" onchange="filterTable()">
+                <option value="">Semua Bagian</option>
+                <option value="Engine">Electrical Engine</option>
+                <option value="Body">Electrical Body</option>
+            </select>
+        </div>
+        <table id="dataTable">
+            <thead>
+                <tr>
+                    <th>Komponen</th>
+                    <th>Bagian</th>
+                    <th>Fungsi Utama</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Spul (Magneto)</td><td>Engine</td><td>Menciptakan arus listrik AC</td></tr>
+                <tr><td>Kiprok (Regulator)</td><td>Engine</td><td>Penyearah arus & pembatas tegangan</td></tr>
+                <tr><td>Aki (Battery)</td><td>Body</td><td>Penyimpan arus listrik DC</td></tr>
+                <tr><td>Pulser</td><td>Engine</td><td>Pemberi sinyal waktu pengapian</td></tr>
+                <tr><td>Koil</td><td>Engine</td><td>Memperbesar tegangan ke busi</td></tr>
+                <tr><td>Busi</td><td>Engine</td><td>Memercikkan bunga api</td></tr>
+                <tr><td>Flasher</td><td>Body</td><td>Pengatur kedipan lampu sein</td></tr>
+                <tr><td>CDI / ECU</td><td>Engine</td><td>Pengatur waktu pengapian elektronik</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="quiz" class="container">
+        <h2 class="section-title">Latihan 10 Soal</h2>
+        <div id="quiz-box"></div>
+        <button class="btn-submit" onclick="calculateScore()">Cek Skor Saya</button>
+        <div id="result"></div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Edukasi Kelistrikan Motor - Praktikum Web Interaktif</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
